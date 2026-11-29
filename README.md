@@ -1,5 +1,11 @@
-## Resources
+# Photo Sharing Backend
 
-* ##### [Slides](https://goldenboat.io/ducdt/slides/index.html)
-* ##### [MongoDB Atlas](https://cloud.mongodb.com)
+## Configuration
+
+Set `DB_URL` to your MongoDB connection string in a local `.env` file or in your deployment environment. See `.env.example` for the expected variable name. Keep the actual connection string out of Git.
+
+## Run locally
+
+Install dependencies with `npm install`, then start the server with `npm start`.
+
 
