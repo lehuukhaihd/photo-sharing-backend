@@ -3,6 +3,37 @@ const Photo = require("../db/photoModel");
 const User = require("../db/userModel");
 const router = express.Router();
 
+router.get("/commentsByUser/:id", async (request, response) => {
+	try {
+		const { id } = request.params;
+		const userExists = await User.exists({ _id: id });
+		if (!userExists) {
+			return response.status(400).json({ error: "User not found" });
+		}
+
+		const photos = await Photo.find(
+			{ "comments.user_id": id },
+			"_id user_id file_name comments",
+		).lean();
+		const comments = photos.flatMap((photo) =>
+			photo.comments
+				.filter((comment) => comment.user_id.toString() === id)
+				.map((comment) => ({
+					_id: comment._id,
+					comment: comment.comment,
+					date_time: comment.date_time,
+					photo_id: photo._id,
+					photo_user_id: photo.user_id,
+					file_name: photo.file_name,
+				})),
+		);
+
+		response.json(comments);
+	} catch (err) {
+		response.status(400).json({ error: "Invalid user id" });
+	}
+});
+
 router.get("/photosOfUser/:id", async (request, response) => {
 	try {
 		const { id } = request.params;
