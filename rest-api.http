@@ -1,0 +1,9 @@
+@baseUrl = http://localhost:8081
+
+### API health check
+GET {{baseUrl}}/
+Accept: application/json
+
+### Lab 2: list users for the sidebar
+GET {{baseUrl}}/api/user/list
+Accept: application/json
